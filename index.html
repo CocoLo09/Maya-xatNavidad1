@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1434">
+  <meta name="description" content="Maya · XatSpace Navidad. Música, nieve y tarjetas navideñas.">
+  <title>Maya · XatSpace Navidad v1.5</title>
+  <link rel="preload" as="image" href="assets/images/fondo-navidad.webp">
+  <link rel="preload" as="image" href="assets/images/perfil-navidad.webp">
+  <link rel="stylesheet" href="styles.css?v=150">
+</head>
+<body>
+<div id="cursorStar" class="cursor-star" aria-hidden="true">✦</div>
+
+<section id="landing" class="screen landing-screen">
+  <div class="bg-layer bg-landing" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="snow-layer" data-snow="82" aria-hidden="true"></div>
+  <div class="music-layer" data-notes="12" aria-hidden="true"></div>
+
+  <header class="topbar glass-frame">
+    <div class="brand-lockup">
+      <span class="brand">MAYA</span><span class="brand-star">✦</span>
+      <div><strong>Navidad en mi XatSpace</strong><small>música · nieve · magia · v1.5</small></div>
+    </div>
+    <div class="top-actions">
+      <div class="now-playing"><span>Reproduciendo ahora</span><b id="landingTrack">La Grange · ZZ Top</b></div>
+      <button class="icon-text-btn" data-toggle-effects type="button"><span>❄</span><span data-effects-label>Pausar efectos</span></button>
+    </div>
+  </header>
+
+  <main class="landing-hero landing-hero-simple">
+    <div class="hero-copy">
+      <div class="eyebrow">✦ UNA NAVIDAD MUY MAYA ✦</div>
+      <h1>Que la <em>música</em><br>encienda la<br><span>magia de Navidad.</span></h1>
+      <p>Luces, copos de nieve, rock y un rincón para compartir buenos deseos. Bienvenid@ a mi universo navideño.</p>
+      <button id="enterBtn" class="primary-btn" type="button">Bienvenid@ Entra <span>→</span></button>
+      <div class="hero-mini"><span>🎧 4 temas</span><span>🎄 5 tarjetas</span><span>❄ nevada activa</span></div>
+    </div>
+  </main>
+
+  <footer class="landing-footer"><span>109865673</span><span>Que nunca falten la música, la magia y una razón para sonreír. ♡</span><span><b style="color:#ffb8df">v1.5</b> · 2026</span></footer>
+</section>
+
+<section id="playerScreen" class="screen player-screen hidden">
+  <div class="bg-layer bg-player" aria-hidden="true"></div>
+  <div class="bg-glow player-glow" aria-hidden="true"></div>
+  <div class="snow-layer" data-snow="58" aria-hidden="true"></div>
+  <div class="music-layer" data-notes="16" aria-hidden="true"></div>
+
+  <header class="topbar glass-frame compact-topbar">
+    <div class="brand-lockup"><span class="brand">MAYA</span><span class="brand-star">❄</span><div><strong>Vinilo de Navidad</strong><small>rock bajo la nieve</small></div></div>
+    <div class="top-actions">
+      <div class="now-playing compact"><span>Ahora suena</span><b id="topTrack">La Grange · ZZ Top</b></div>
+      <button class="icon-text-btn" data-toggle-effects type="button"><span>❄</span><span data-effects-label>Pausar efectos</span></button>
+      <button id="homeBtn" class="icon-btn" type="button" aria-label="Volver a portada">⌂</button>
+    </div>
+  </header>
+
+  <main class="player-page">
+    <div class="player-layout">
+      <aside class="interior-profile glass-frame" aria-label="Perfil navideño de Maya">
+        <div class="interior-profile-head"><span>❄ PERFIL</span><strong>Maya ♡</strong></div>
+        <div class="interior-profile-frame">
+          <img src="assets/images/perfil-navidad.webp" alt="Maya con atuendo navideño">
+          <div class="profile-shine" aria-hidden="true"></div>
+        </div>
+        <div class="interior-profile-caption"><span>SOFT ROCK CHRISTMAS</span><b>109865673</b></div>
+      </aside>
+
+      <section class="vertical-player glass-frame" aria-label="Reproductor de música navideño">
+      <div class="vp-head"><div><span class="kicker">♫ REPRODUCTOR</span><h2>Vinilo nocturno</h2></div><span class="signature">Maya ♡</span></div>
+
+      <div class="vinyl-zone">
+        <span class="vinyl-note n1">♪</span><span class="vinyl-note n2">✦</span>
+        <div id="vinyl" class="vinyl" aria-label="Vinilo giratorio">
+          <div class="groove-shine"></div>
+          <div class="label"><span>❄</span><b>MAYA</b><i></i></div>
+        </div>
+        <div class="needle-base"><span></span></div>
+        <div id="needleArm" class="needle-arm" aria-hidden="true"><span class="arm"></span><span class="head"></span></div>
+      </div>
+
+      <div class="album-display"><div class="album-back-disc" aria-hidden="true"></div><div class="cover-float"><img id="albumArt" src="assets/covers/la-grange.webp" alt="Portada del tema actual"></div></div>
+      <div id="eq" class="equalizer" aria-label="Ecualizador"></div>
+
+      <div class="track-box">
+        <div class="track-meta"><div><h3 id="trackTitle">La Grange</h3><p id="trackArtist">ZZ Top</p></div><span>♡</span></div>
+        <input id="seek" class="seek" type="range" min="0" max="100" value="0" aria-label="Posición de reproducción">
+        <div class="time-row"><span id="currentTime">0:00</span><span id="durationTime">0:00</span></div>
+      </div>
+
+      <div class="transport">
+        <button id="prevTrack" type="button" aria-label="Tema anterior">◀</button>
+        <button id="playBtn" class="play-btn" type="button" aria-label="Reproducir o pausar"><span id="playIcon">▶</span></button>
+        <button id="nextTrack" type="button" aria-label="Tema siguiente">▶</button>
+      </div>
+
+      <div class="volume-row"><span>🔊</span><input id="volume" type="range" min="0" max="100" value="72" aria-label="Volumen"><output id="volumeOut">72%</output></div>
+
+      <div class="vp-bottom">
+        <button id="cardsBtn" class="cards-launch" type="button"><span>🎁</span><b>Tarjetas</b><small>5 deseos</small></button>
+        <div class="visits-card"><span>✦</span><div><small>Visitas</small><b id="visitNumber">0</b></div></div>
+      </div>
+      <div class="continuous">REPRODUCCIÓN CONTINUA · 4 TEMAS</div>
+      </section>
+      <div class="player-balance" aria-hidden="true"></div>
+    </div>
+  </main>
+  <audio id="audio" preload="metadata"></audio>
+</section>
+
+<aside id="cardsDrawer" class="cards-drawer" aria-hidden="true">
+  <div class="drawer-snow snow-layer" data-snow="34" aria-hidden="true"></div>
+  <div class="drawer-inner glass-frame">
+    <header class="drawer-head">
+      <div><span class="kicker">🎄 TARJETAS NAVIDEÑAS</span><h2>Un deseo para cada noche</h2></div>
+      <button id="closeCards" class="icon-btn" type="button" aria-label="Cerrar tarjetas">✕</button>
+    </header>
+    <div class="card-stage"><img id="cardImg" src="assets/cards/tarjeta-01.webp" alt="Tarjeta navideña 1"></div>
+    <div class="card-controls">
+      <button id="cardPrev" class="card-arrow" type="button" aria-label="Tarjeta anterior">‹</button>
+      <div class="card-status"><span id="cardNumber">01</span> / 05</div>
+      <button id="cardAuto" class="auto-btn on" type="button" aria-pressed="true"><span></span> Auto</button>
+      <button id="cardNext" class="card-arrow" type="button" aria-label="Tarjeta siguiente">›</button>
+    </div>
+    <div id="cardDots" class="card-dots"></div>
+  </div>
+</aside>
+
+<script src="app.js?v=150"></script>
+</body>
+</html>
