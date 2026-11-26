@@ -26,7 +26,39 @@ function nextCard(dir=1){currentCard=(currentCard+dir+cards.length)%cards.length
 function startCardAuto(){clearInterval(cardTimer);if(cardAuto&&$('#cardsDrawer').classList.contains('open'))cardTimer=setInterval(()=>nextCard(1),7000)}function restartCardAuto(){startCardAuto()}
 function openCards(){$('#cardsDrawer').classList.add('open');$('#cardsDrawer').setAttribute('aria-hidden','false');document.body.classList.add('cards-open');renderCard();startCardAuto()}
 function closeCards(){$('#cardsDrawer').classList.remove('open');$('#cardsDrawer').setAttribute('aria-hidden','true');document.body.classList.remove('cards-open');clearInterval(cardTimer)}
-function updateVisitCounter(){const key='maya_navidad_visit_count_v13',session='maya_navidad_visit_session_v13';const preview=['file:','about:'].includes(location.protocol)||['localhost','127.0.0.1'].includes(location.hostname);let count=Number(localStorage.getItem(key)||'0');if(!preview&&!sessionStorage.getItem(session)){count++;localStorage.setItem(key,String(count));sessionStorage.setItem(session,'1')}$('#visitNumber').textContent=count.toLocaleString('es-MX')}
+async function updateVisitCounter(){
+  const display=$('#visitNumber');
+  if(!display)return;
+  const namespace='xatspace-maya-109865673';
+  const action='view';
+  const counterKey='navidad-visitantes-unicos';
+  const seenKey='maya_navidad_global_unique_seen_v16';
+  const cacheKey='maya_navidad_global_unique_total_v16';
+  const preview=['file:','about:'].includes(location.protocol)||['localhost','127.0.0.1'].includes(location.hostname);
+  const alreadySeen=localStorage.getItem(seenKey)==='1';
+  const base=`https://counterapi.com/api/${namespace}/${action}/${counterKey}`;
+  const params=new URLSearchParams({unique:'true'});
+  if(preview||alreadySeen)params.set('readOnly','true');
+  const cached=Number(localStorage.getItem(cacheKey)||'0');
+  if(Number.isFinite(cached)&&cached>0)display.textContent=cached.toLocaleString('es-MX');
+  try{
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),6500);
+    const res=await fetch(`${base}?${params.toString()}`,{method:'GET',cache:'no-store',mode:'cors',signal:controller.signal});
+    clearTimeout(timer);
+    if(!res.ok)throw new Error(`Counter HTTP ${res.status}`);
+    const data=await res.json();
+    const value=Number(data&&data.value);
+    if(!Number.isFinite(value))throw new Error('Counter response invalid');
+    display.textContent=value.toLocaleString('es-MX');
+    localStorage.setItem(cacheKey,String(value));
+    if(!preview)localStorage.setItem(seenKey,'1');
+    display.dataset.counterState='online';
+  }catch(err){
+    if(!(Number.isFinite(cached)&&cached>0))display.textContent='0';
+    display.dataset.counterState='offline';
+  }
+}
 $('#enterBtn').addEventListener('click',showPlayer);$('#homeBtn').addEventListener('click',showLanding);$('#playBtn').addEventListener('click',togglePlay);$('#prevTrack').addEventListener('click',()=>setTrack(currentTrack-1,true));$('#nextTrack').addEventListener('click',()=>setTrack(currentTrack+1,true));$$('[data-toggle-effects]').forEach(b=>b.addEventListener('click',toggleEffects));$('#cardsBtn').addEventListener('click',openCards);$('#closeCards').addEventListener('click',closeCards);$('#cardPrev').addEventListener('click',()=>{nextCard(-1);restartCardAuto()});$('#cardNext').addEventListener('click',()=>{nextCard(1);restartCardAuto()});$('#cardAuto').addEventListener('click',e=>{cardAuto=!cardAuto;e.currentTarget.classList.toggle('on',cardAuto);e.currentTarget.setAttribute('aria-pressed',String(cardAuto));startCardAuto()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCards();if($('#cardsDrawer').classList.contains('open')){if(e.key==='ArrowRight'){nextCard(1);restartCardAuto()}if(e.key==='ArrowLeft'){nextCard(-1);restartCardAuto()}}});
 audio.volume=.72;buildEqualizer();createSnow();createNotes();setTrack(0,false);renderDots();updateVisitCounter();
 

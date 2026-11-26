@@ -1,4 +1,4 @@
-# Maya · XatSpace Navidad v1.5
+# Maya · XatSpace Navidad v1.6
 
 Versión simplificada y optimizada para GitHub Pages.
 
@@ -11,3 +11,7 @@ Versión simplificada y optimizada para GitHub Pages.
 
 ## Publicación
 Sube todo el contenido de esta carpeta a la raíz del repositorio de GitHub Pages. Mantén intactas las carpetas `assets/` y las rutas relativas.
+
+
+## Contador de visitantes únicos
+La v1.6 usa un contador global anónimo con deduplicación de visitantes y conserva un valor local de respaldo si el servicio de contador no responde.
